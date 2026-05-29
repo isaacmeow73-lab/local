@@ -5,7 +5,7 @@ import RootNavigator from './navigation/RootNavigator';
 
 const queryClient = new QueryClient();
 
-export default function App() {
+const App: React.FC = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <NavigationContainer>
@@ -13,4 +13,6 @@ export default function App() {
       </NavigationContainer>
     </QueryClientProvider>
   );
-}
+};
+
+export default App;

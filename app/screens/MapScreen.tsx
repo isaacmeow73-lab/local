@@ -3,8 +3,15 @@ import { View, StyleSheet, Text } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import * as Location from 'expo-location';
 
-export default function MapScreen() {
-  const [region, setRegion] = useState(null);
+type Region = {
+  latitude: number;
+  longitude: number;
+  latitudeDelta: number;
+  longitudeDelta: number;
+};
+
+const MapScreen: React.FC = () => {
+  const [region, setRegion] = useState<Region | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -42,9 +49,11 @@ export default function MapScreen() {
       </MapView>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
   map: { flex: 1 },
 });
+
+export default MapScreen;

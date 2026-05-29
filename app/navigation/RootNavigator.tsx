@@ -9,15 +9,17 @@ import LocationScreen from '../screens/LocationScreen';
 
 const Stack = createNativeStackNavigator();
 
-export default function RootNavigator() {
+const RootNavigator: React.FC = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Home" component={HomeScreen} />
-      <Stack.Screen name="Map" component={MapScreen} />
-      <Stack.Screen name="Search" component={SearchScreen} />
-      <Stack.Screen name="Upload" component={UploadScreen} />
-      <Stack.Screen name="Profile" component={ProfileScreen} />
-      <Stack.Screen name="Location" component={LocationScreen} />
+      <Stack.Screen name="Home" component={HomeScreen as any} />
+      <Stack.Screen name="Map" component={MapScreen as any} />
+      <Stack.Screen name="Search" component={SearchScreen as any} />
+      <Stack.Screen name="Upload" component={UploadScreen as any} />
+      <Stack.Screen name="Profile" component={ProfileScreen as any} />
+      <Stack.Screen name="Location" component={LocationScreen as any} />
     </Stack.Navigator>
   );
-}
+};
+
+export default RootNavigator;
